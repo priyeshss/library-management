@@ -1,0 +1,35 @@
+const mongoose = require('mongoose');
+
+const transactionSchema = new mongoose.Schema({
+  bookId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Book',
+    required: true
+  },
+  issuedTo: {
+    type: String,
+    required: true
+  },
+  issuedBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User'
+  },
+  issueDate: {
+    type: Date,
+    default: Date.now
+  },
+  dueDate: {
+    type: Date,
+    required: true
+  },
+  returnDate: {
+    type: Date
+  },
+  status: {
+    type: String,
+    enum: ['issued', 'returned'],
+    default: 'issued'
+  }
+}, { timestamps: true });
+
+module.exports = mongoose.model('Transaction', transactionSchema);
